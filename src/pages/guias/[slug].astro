@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import { areas } from "../../data/areas";
+import { articles } from "../../data/articles";
+
+export function getStaticPaths() {
+  return articles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const area = areas.find((item) => item.slug === article.areaSlug);
+---
+
+<BaseLayout title={`${article.title} | Raíz y Tierra`} description={article.summary}>
+  <SiteHeader />
+  <main class="page-main article-page">
+    <article>
+      <header class="article-header section">
+        <a class="back-link" href={area ? `/areas/${area.slug}/` : "/guias/"}>← {area?.shortTitle ?? "Guías"}</a>
+        <span class="eyebrow">{area?.title ?? "Guía práctica"}</span>
+        <h1>{article.title}</h1>
+        <p class="article-summary">{article.summary}</p>
+        <time datetime={article.publishedAt}>{new Date(article.publishedAt).toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time>
+      </header>
+      <figure class="article-cover"><img src={article.image} alt={article.imageAlt} /><figcaption>{article.imageAlt}</figcaption></figure>
+      <div class="article-body">
+        {article.content.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      {article.tags.length > 0 && <ul class="article-tags">{article.tags.map((tag) => <li>{tag}</li>)}</ul>}
+    </article>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="/"><span class="brand-mark">R<span>·</span>T</span><span class="brand-name">raíz <em>y</em> tierra</span></a><span>Agricultura, conocimiento y vida rural.</span><span>© 2026 · Proyecto en desarrollo</span></footer>
+</BaseLayout>

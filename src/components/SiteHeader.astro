@@ -1,0 +1,22 @@
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Raíz y Tierra, inicio">
+    <span class="brand-mark">R<span>·</span>T</span>
+    <span class="brand-name">raíz <em>y</em> tierra</span>
+  </a>
+  <nav class="main-nav" id="main-navigation" aria-label="Navegación principal">
+    <a href="/areas/">Áreas</a>
+    <a href="/guias/">Guías</a>
+    <a href="/#recursos">Recursos</a>
+  </nav>
+  <a class="header-cta" href="/areas/">Explorar el portal <span>↗</span></a>
+  <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-navigation">☰</button>
+</header>
+<script>
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".main-nav");
+  toggle?.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    nav?.classList.toggle("is-open", !open);
+  });
+</script>

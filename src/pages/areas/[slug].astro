@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import { areas } from "../../data/areas";
+import { articles } from "../../data/articles";
+
+export function getStaticPaths() {
+  return areas.map((area) => ({ params: { slug: area.slug }, props: { area } }));
+}
+
+const { area } = Astro.props;
+const areaArticles = articles.filter((article) => article.areaSlug === area.slug);
+---
+
+<BaseLayout title={`${area.title} | Raíz y Tierra`} description={area.description}>
+  <SiteHeader />
+  <main class="page-main">
+    <section class="page-intro section area-detail-intro">
+      <a class="back-link" href="/areas/">← Todas las áreas</a>
+      <span class="eyebrow">ÁREA {area.number}</span>
+      <h1>{area.title}</h1>
+      <p>{area.introduction}</p>
+    </section>
+    <section class="section area-topics">
+      <SectionHeading eyebrow="TEMAS RELACIONADOS" title="¿Qué encontrarás aquí?" text="Estas son algunas de las preguntas y temas que iremos desarrollando en esta área." />
+      <ul class="topic-list">
+        {area.topics.map((topic) => <li>{topic}</li>)}
+      </ul>
+    </section>
+    <section class="section area-guides">
+      <SectionHeading eyebrow="GUÍAS PRÁCTICAS" title="Aprende a tu ritmo." text="Iremos añadiendo artículos revisados y recursos útiles a esta sección." />
+      {areaArticles.length ? (
+        <div class="article-grid">
+          {areaArticles.map((article) => (
+            <a class="article-card" href={`/guias/${article.slug}/`}>
+              <img src={article.image} alt={article.imageAlt} loading="lazy" />
+              <div><span class="eyebrow">{area.shortTitle}</span><h2>{article.title}</h2><p>{article.summary}</p></div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p class="empty-state">Estamos preparando las primeras guías de esta área. Mientras tanto, puedes <a href="/areas/">explorar las demás áreas</a>.</p>
+      )}
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="/"><span class="brand-mark">R<span>·</span>T</span><span class="brand-name">raíz <em>y</em> tierra</span></a><span>Agricultura, conocimiento y vida rural.</span><span>© 2026 · Proyecto en desarrollo</span></footer>
+</BaseLayout>

@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import { areas } from "../../data/areas";
+import { articles } from "../../data/articles";
+---
+
+<BaseLayout title="Guías prácticas | Raíz y Tierra" description="Guías prácticas sobre huerto, animales, autosuficiencia, conservación y vida rural.">
+  <SiteHeader />
+  <main class="page-main">
+    <section class="page-intro section">
+      <SectionHeading eyebrow="APRENDER HACIENDO" title="Guías claras para resolver dudas reales." text="Artículos prácticos sobre cultivo, animales, recursos, conservación y vida rural. Cada guía tendrá su propia imagen con una estética común." />
+    </section>
+    <section class="section guides-index">
+      {articles.length ? (
+        <div class="article-grid">
+          {articles.map((article) => {
+            const area = areas.find((item) => item.slug === article.areaSlug);
+            return <a class="article-card" href={`/guias/${article.slug}/`}><img src={article.image} alt={article.imageAlt} loading="lazy" /><div><span class="eyebrow">{area?.shortTitle ?? "Guía"}</span><h2>{article.title}</h2><p>{article.summary}</p></div></a>;
+          })}
+        </div>
+      ) : (
+        <div class="empty-guides"><span class="empty-guides-mark">✳</span><h2>Estamos preparando las primeras guías.</h2><p>El portal ya está organizado por áreas. Pronto añadiremos contenidos prácticos con imágenes propias.</p><a class="button button-green" href="/areas/">Explorar las áreas <span>↗</span></a></div>
+      )}
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="/"><span class="brand-mark">R<span>·</span>T</span><span class="brand-name">raíz <em>y</em> tierra</span></a><span>Agricultura, conocimiento y vida rural.</span><span>© 2026 · Proyecto en desarrollo</span></footer>
+</BaseLayout>

@@ -1,0 +1,94 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { areas } from "../data/areas";
+
+const tools = [
+  { tag: "PLANIFICACIÓN", title: "Calendario de siembra", desc: "Descubre qué puedes sembrar cada mes según tu zona y condiciones.", icon: "▦" },
+  { tag: "AGUA Y RIEGO", title: "Calculadora de riego", desc: "Estima las necesidades de agua de tu huerto de forma sencilla.", icon: "◌" },
+  { tag: "DISEÑO DEL HUERTO", title: "Planificador de bancales", desc: "Organiza el espacio, las asociaciones y las rotaciones de cultivo.", icon: "▤" }
+];
+---
+<BaseLayout>
+  <SiteHeader />
+  <main>
+    <section class="hero">
+      <div class="hero-image" role="img" aria-label="Paisaje de finca mediterránea con casa rural, huerto y olivar"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <span class="hero-kicker"><span></span> CULTIVAR · CUIDAR · APROVECHAR</span>
+        <h1>Aprender de la tierra.<br /><em>Vivir con más recursos</em><br />y cuidado.</h1>
+        <p>Ideas prácticas para el huerto, los animales, la conservación de alimentos y una vida rural más autosuficiente y resiliente.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="/areas/">Explorar las áreas <span>↗</span></a>
+          <a class="text-link light-link" href="/guias/">Ver las guías <span>↓</span></a>
+        </div>
+      </div>
+      <div class="hero-note"><span>01 / 04</span><span>AGRICULTURA MEDITERRÁNEA</span></div>
+    </section>
+
+    <section class="intro-strip" id="proyecto">
+        <p>UN ESPACIO PARA QUIENES QUIEREN <strong>VIVIR EN CONEXIÓN CON SU ENTORNO.</strong></p>
+        <span>Huerto, animales, recursos y vida rural práctica.</span>
+    </section>
+
+    <section class="section categories-section" id="cultivar">
+      <div class="section-top">
+        <SectionHeading eyebrow="CONOCIMIENTO PARA EL DÍA A DÍA" title="Un portal, muchas formas de cuidar y aprovechar." text="Agricultura, animales, autosuficiencia y resiliencia reunidas en un mismo lugar para avanzar a tu ritmo." />
+        <a class="text-link" href="/areas/">Ver todas las áreas <span>↗</span></a>
+      </div>
+      <div class="category-grid">
+        {areas.map((item) => (
+          <a class="category-card" href={`/areas/${item.slug}/`}>
+            <div class="category-card-top"><span>{item.number}</span><span class="category-icon">{item.icon}</span></div>
+            <h3>{item.shortTitle}</h3>
+            <p>{item.description}</p>
+            <span class="card-arrow">Explorar <b>↗</b></span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="tools-section" id="recursos">
+      <div class="section tools-inner">
+        <div class="section-top tools-top">
+          <SectionHeading eyebrow="HAZLO MÁS FÁCIL" title="Herramientas que te ayudan a decidir." text="Pequeñas utilidades para planificar mejor y pasar de las ideas a la práctica." />
+          <span class="tools-label">RECURSOS PRÁCTICOS <b>—</b> 01</span>
+        </div>
+        <div class="tools-grid">
+          {tools.map((tool, i) => (
+            <article class="tool-card">
+              <div class="tool-icon">{tool.icon}</div>
+              <span class="tool-tag">{tool.tag}</span>
+              <h3>{tool.title}</h3>
+              <p>{tool.desc}</p>
+              <span class="coming-soon">EN PREPARACIÓN <span>↗</span></span>
+            </article>
+          ))}
+        </div>
+        <p class="tools-footnote">Estamos construyendo estas herramientas paso a paso. Las recomendaciones agrícolas tendrán en cuenta la zona y el clima siempre que sea posible.</p>
+      </div>
+    </section>
+
+    <section class="section guides-section" id="guias">
+      <div class="guides-copy">
+        <SectionHeading eyebrow="APRENDER HACIENDO" title="Menos complicaciones. Más conocimiento útil." text="Guías para resolver dudas reales: del cuidado del suelo y los animales a la conservación de alimentos y el aprovechamiento de recursos." />
+        <a class="button button-green" href="/guias/">Explorar las guías <span>↗</span></a>
+      </div>
+      <div class="guide-photo">
+        <div class="guide-photo-caption"><span>APRENDER DE LA TIERRA</span><b>Con paciencia, observación y práctica.</b></div>
+      </div>
+    </section>
+
+    <section class="closing-banner">
+      <div><span class="eyebrow">UN PROYECTO EN CRECIMIENTO</span><h2>Una vida más conectada<br /><em>con lo que importa.</em></h2></div>
+      <a class="button button-light" href="/areas/">Empieza a explorar <span>↗</span></a>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="/"><span class="brand-mark">R<span>·</span>T</span><span class="brand-name">raíz <em>y</em> tierra</span></a>
+    <span>Agricultura, conocimiento y vida rural.</span>
+    <span>© 2026 · Proyecto en desarrollo</span>
+  </footer>
+</BaseLayout>

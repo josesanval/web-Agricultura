@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import { areas } from "../../data/areas";
+---
+
+<BaseLayout title="Áreas | Raíz y Tierra" description="Explora agricultura, animales, autosuficiencia, conservación de alimentos y vida resiliente.">
+  <SiteHeader />
+  <main class="page-main">
+    <section class="page-intro section">
+      <SectionHeading eyebrow="UN PORTAL PARA LA VIDA RURAL" title="Conocimiento conectado con la vida diaria." text="Cinco áreas para aprender, resolver dudas y aprovechar mejor lo que tenemos. Explora la que necesitas hoy; muchas ideas se relacionan entre sí." />
+    </section>
+    <section class="section area-directory" aria-label="Áreas del portal">
+      <div class="category-grid directory-grid">
+        {areas.map((area) => (
+          <a class="category-card" href={`/areas/${area.slug}/`}>
+            <div class="category-card-top"><span>{area.number}</span><span class="category-icon">{area.icon}</span></div>
+            <h2>{area.title}</h2>
+            <p>{area.description}</p>
+            <span class="card-arrow">Explorar área <b>↗</b></span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="/"><span class="brand-mark">R<span>·</span>T</span><span class="brand-name">raíz <em>y</em> tierra</span></a><span>Agricultura, conocimiento y vida rural.</span><span>© 2026 · Proyecto en desarrollo</span></footer>
+</BaseLayout>
